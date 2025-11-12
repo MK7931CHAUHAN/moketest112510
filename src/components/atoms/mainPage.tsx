@@ -1,26 +1,29 @@
-import { View, StyleSheet, ScrollView, SafeAreaView } from 'react-native';
+import { View, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import React from 'react';
 import SearchBar from './searchBar';
 import CardPage from './cardPage';
 import { moderateScale } from 'react-native-size-matters';
 import PageHeader from './pageHeard';
 import AllCard from './allCard';
+import { AntDesign } from '@expo/vector-icons';
+
 const MainPage = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.mainBox}>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingBottom: moderateScale(100) }}
-        >
-            <SearchBar />
-          <CardPage />
+        <SearchBar />
 
+        <ScrollView 
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingBottom: moderateScale(50) }}
+        >
+          <CardPage />      
           <PageHeader
             title="Medical Library"
-            subtitle="Browse conditions with expert explanations"
+            subtitle=""
+            rightIcon={<AntDesign name="right" size={20} color="black" />}
           />
-            <AllCard />
+          <AllCard />
         </ScrollView>
       </View>
     </SafeAreaView>
@@ -31,20 +34,20 @@ export default MainPage;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#F8F9FF',
   },
 
   mainBox: {
-    flex: 1, 
+    marginTop: moderateScale(20),
     padding: moderateScale(10),
-    marginBottom: moderateScale(80),
     backgroundColor: '#fff',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-    borderTopLeftRadius: moderateScale(20),
-    borderTopRightRadius: moderateScale(20),
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+    elevation: 5,
+    borderTopLeftRadius: moderateScale(25),
+    borderTopRightRadius: moderateScale(25),
+    marginLeft: moderateScale(10),
+    marginRight: moderateScale(10),
   },
 });

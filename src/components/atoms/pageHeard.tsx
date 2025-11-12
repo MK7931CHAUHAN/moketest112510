@@ -1,13 +1,16 @@
 import { View, Text, StyleSheet } from 'react-native';
 import React from 'react';
-import { moderateScale, scale, verticalScale } from 'react-native-size-matters';
+import { moderateScale } from 'react-native-size-matters';
 
-const PageHeader = ({ title, subtitle }:{title: string; subtitle?: string}) => {
+const PageHeader = ({ title, subtitle, rightIcon }: {title:string; subtitle?: React.ReactNode; rightIcon?: React.ReactNode}) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{title}</Text>
+      <View style={styles.left}>
+        {subtitle}
+        <Text style={styles.title}>{title}</Text>
+      </View>
 
-      {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
+      <View>{rightIcon}</View>
     </View>
   );
 };
@@ -16,22 +19,22 @@ export default PageHeader;
 
 const styles = StyleSheet.create({
   container: {
-    width: '100%',
-    paddingHorizontal: scale(15),
-    paddingVertical: verticalScale(10),
-    marginTop: verticalScale(10),
+    marginTop: moderateScale(10),
+    marginBottom: moderateScale(14),
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+
+  left: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: moderateScale(8),
   },
 
   title: {
-    fontSize: moderateScale(24),
-    color: '#000',
+    fontSize: moderateScale(18),
     fontWeight: '700',
-  },
-
-  subtitle: {
-    fontSize: moderateScale(16),
-    color: '#555',
-    marginTop: verticalScale(4),
-    fontWeight: '400',
+    color: '#1E1E1E',
   },
 });

@@ -98,7 +98,6 @@ const PlaylistsScreen = () => {
 export default PlaylistsScreen;
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     padding: moderateScale(15),
     backgroundColor: "#F4F7FC",
   },

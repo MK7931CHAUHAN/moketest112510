@@ -1,76 +1,78 @@
 import { View, Text, StyleSheet, FlatList } from 'react-native';
 import React from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { AntDesign, FontAwesome5 } from '@expo/vector-icons';
+import { moderateScale } from 'react-native-size-matters';
 
 const data = [
   {
     id: '1',
     title: 'Body',
-    icon: <AntDesign name="credit-card" size={28} color="#4013e6" />,
+    bg: '#E3F2FD',
+    icon: <AntDesign name="credit-card" size={32} color="#1976D2" />,
   },
   {
     id: '2',
     title: 'Symptoms',
-    icon: <FontAwesome5 name="heartbeat" size={28} color="#e63946" />,
+    bg: '#FDEDEC',
+    icon: <FontAwesome5 name="heartbeat" size={32} color="#E63946" />,
   },
   {
     id: '3',
     title: 'Treatment',
-    icon: <FontAwesome5 name="briefcase-medical" size={28} color="#2a9d8f" />,
+    bg: '#E8F5E9',
+    icon: <FontAwesome5 name="briefcase-medical" size={32} color="#2A9D8F" />,
   },
 ];
 
 const CardPage = () => {
   return (
-    <SafeAreaView style={styles.container}>
-      <FlatList
-        data={data}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={{ paddingHorizontal: 10 }}
-        renderItem={({ item }) => (
-          <View style={styles.card}>
-            <View style={styles.iconBox}>{item.icon}</View>
-            <Text style={styles.text}>{item.title}</Text>
-          </View>
-        )}
-      />
-    </SafeAreaView>
+    <FlatList
+      data={data}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      keyExtractor={(item) => item.id}
+      contentContainerStyle={styles.listContainer}
+      renderItem={({ item }) => (
+        <View style={[styles.card, { backgroundColor: item.bg }]}>
+          <View style={styles.iconBox}>{item.icon}</View>
+          <Text style={styles.text}>{item.title}</Text>
+        </View>
+      )}
+    />
   );
 };
 
 export default CardPage;
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
+  listContainer: {
+    paddingHorizontal: moderateScale(12),
+    paddingVertical: moderateScale(10),
   },
 
   card: {
-    height: 140,
-    width: 140,
-    backgroundColor: '#f0f0f0',
-    borderRadius: 16,
+    height: moderateScale(150),
+    width: moderateScale(150),
+    borderRadius: moderateScale(20),
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 16,
+    marginRight: moderateScale(18),
+
+    // smooth shadow
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.15,
-    shadowRadius: 4,
-    elevation: 4,
+    shadowRadius: 6,
+    elevation: 5,
   },
 
   iconBox: {
-    marginBottom: 10,
+    marginBottom: moderateScale(12),
   },
 
   text: {
-    fontSize: 18,
-    color: '#000',
-    fontWeight: '600',
+    fontSize: moderateScale(18),
+    color: '#1E1E1E',
+    fontWeight: '700',
   },
 });
